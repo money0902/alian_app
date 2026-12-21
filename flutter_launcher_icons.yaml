@@ -1,0 +1,17 @@
+flutter_launcher_icons:
+  android: true 
+  ios: true     
+  image_path: "assets/image/alian.png" 
+  remove_alpha_ios: true 
+  web:
+    generate: true
+    image_path: "assets/image/alian.png"
+    background_color: "#hexcode"
+    theme_color: "#hexcode"
+  windows:
+    generate: true
+    image_path: "assets/image/alian.png"
+    icon_size: 48
+  macos:
+    generate: true
+    image_path: "assets/image/alian.png"

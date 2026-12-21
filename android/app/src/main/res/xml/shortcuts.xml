@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:enabled="true"
+        android:shortcutId="alian_chat"
+        android:shortcutLongLabel="@string/shortcut_chat_long"
+        android:shortcutShortLabel="@string/shortcut_chat_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.example.alian_app.MainActivity"
+            android:targetPackage="com.example.alian_app_2_0">
+            <extra
+                android:name="alian_route"
+                android:value="chat" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:shortcutId="alian_moments"
+        android:shortcutLongLabel="@string/shortcut_moments_long"
+        android:shortcutShortLabel="@string/shortcut_moments_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.example.alian_app.MainActivity"
+            android:targetPackage="com.example.alian_app_2_0">
+            <extra
+                android:name="alian_route"
+                android:value="moments" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:shortcutId="alian_checkin"
+        android:shortcutLongLabel="@string/shortcut_checkin_long"
+        android:shortcutShortLabel="@string/shortcut_checkin_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.example.alian_app.MainActivity"
+            android:targetPackage="com.example.alian_app_2_0">
+            <extra
+                android:name="alian_route"
+                android:value="checkin" />
+        </intent>
+    </shortcut>
+
+</shortcuts>

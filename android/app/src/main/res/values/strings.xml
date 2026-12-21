@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_chat_short">继续聊天</string>
+    <string name="shortcut_chat_long">回到上次聊天的角色</string>
+    <string name="shortcut_moments_short">朋友圈</string>
+    <string name="shortcut_moments_long">看看他们今天发了什么</string>
+    <string name="shortcut_checkin_short">今天签到</string>
+    <string name="shortcut_checkin_long">签到领 Love</string>
+    <string name="widget_description">桌面上一直陪着你</string>
+    <string name="days_widget_title">陪着你</string>
+    <string name="days_widget_description">记录你们在一起的第几天</string>
+</resources>
