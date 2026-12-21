@@ -1,17 +1,139 @@
-# alian_app_2_0
+# alian · AI 角色陪伴应用
 
-A new Flutter project.
+> 一个「有生活感」的 AI 角色陪伴 App：内置 7 位性格各异的角色，也支持自建角色；不止聊天——还有群聊、朋友圈、语音通话、礼物与转账、纪念日、经期、宠物、音乐、剧情和小游戏。
 
-## Getting Started
+个人毕业设计作品 · Flutter 多端工程（当前以 Android / Windows 为主）
 
-This project is a starting point for a Flutter application.
+## 功能特性
 
-A few resources to get you started if this is your first Flutter project:
+### 角色与聊天
+- **7 位内置角色**（莉莉、言伶、沈颜、陈斯年、谢意、白昇、司木楠）：各不相同的人设、说话风格、关心方式与主动联系节奏
+- **自定义角色**：名字、性别、头像、性格、开场白、对话设定、专属事件、亲密度
+- **私聊**：主动消息、延迟回复（模拟真人打字节奏）、未读红点、长按操作、聊天记录搜索，支持发图 / 语音 / 相册
+- **记忆 2.0**：角色会记住你提过的事，并在之后的聊天里引用
+- **世界线**：群里聊过的事私聊会提起，私聊说过的事群里会延续
+- **角色生活引擎**：角色有自己的作息与状态，会在早安、深夜等时段主动关心你
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 群聊「Alian家族群聊」
+- 7 位角色同在一个群，彼此有亲疏关系和性格分工（例如陈斯年与司木楠是兄弟，言伶与你最熟）
+- **不刷屏**：3 分钟内全群最多 4 条 AI 消息，同角色 8 分钟冷却，@ 必回
+- **绝不让你垫底**：每轮你发言后，最后一条一定来自角色
+- 支持话题卡、群人设汇总、群成员与关系查看
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 朋友圈
+- 发图文 / 语音动态；角色会点赞、评论，也会按各自节奏主动发圈
+- 你评论角色动态，对方会按概率回复；动态、评论与最近私聊共同作为上下文
+
+### 语音与通话
+- **语音条**：角色按不同音色合成语音回复；你也可以录音发语音，自动转写成文字后由角色回应
+- **主动来电**：角色会在合适时间主动给你「打电话」，有接通台词和通话内回复
+- 音色、语速、增益可调；支持后台保活与本地通知
+
+### 礼物、转账与陪伴值（Love）
+- **10 种礼物**（奶茶、糖葫芦、小雏菊、手写卡片、猫爪杯、围巾、黑胶唱片、星星灯、生日蛋糕、戒指）：扣 Love、加亲密度，角色会回应并在之后晒到朋友圈
+- **转账卡片**：你可以给角色转账，角色也会随机给你转；对方 50% 接受、50% 退回
+- **每日签到**得 Love，另有成就墙、收支明细
+- **关系主页**：认识天数、消息数、通话次数与时长、礼物与转账数、高光记录
+
+### 活动中心（9 个模块）
+- **星历 / 日记 / 纪念日**：月历、节日、连续日记天数；日记可配图并由角色回复
+- **习惯 / 专注**：习惯提醒与打卡徽章，番茄钟与专注成就
+- **经期记录**：周期预测，经前 / 排卵 / 易孕 / PMS 提示；经期前后角色以温柔模式关心
+- **长安常忆**：自定义数值条目的加减、打卡、趋势图与周报 / 月报
+- **宠物**：领养、喂食、清洁、心情、成长阶段、服装、小屋、每日问答、亲密度挑战
+- **音乐**：内置歌单与播放器（唱片旋转、定时关闭、歌词），角色陪听并点评
+- **剧情**：章节阅读，角色立绘、进度保存、润色选项
+- **记忆本**：共同经历事件打卡，7 / 14 / 21 / 30 / 50 / 100 / 200 天里程碑
+- **小游戏**：斗地主、五子棋、成语接龙、飞行棋、21 点、骰子吹牛、你画我猜、记忆翻牌、猜数字、知识问答
+
+### 账号与数据
+- 自建账号体系（用户名 + 密码），支持多账号切换
+- 数据存 Supabase：聊天记录、动态、记忆、宠物、剧情进度、音乐记录、设置等按账号同步
+- 后台保活（Android 前台服务）与本地通知（早安、周报、签到提醒等）
+- 崩溃日志本地记录，便于排查线上问题
+
+## 技术栈
+
+| 层 | 选型 |
+|---|---|
+| 客户端 | Flutter / Dart ^3.11.4（Android 为主，保留 Windows / iOS / Web 工程） |
+| 本地存储 | shared_preferences、path_provider、intl、flutter_markdown |
+| 云端 | Supabase（PostgreSQL、Storage、Realtime；supabase_flutter） |
+| 大模型 | 硅基流动 SiliconFlow：对话默认 `deepseek-ai/DeepSeek-V4.1-Flash`，另有语音合成、语音识别与生图多模型回退 |
+| 语音与媒体 | record、audioplayers、image_picker、gal、image、file_picker |
+| 后台与通知 | flutter_foreground_task、flutter_local_notifications、timezone |
+| 密钥安全 | Windows DPAPI（dart:ffi + ffi），密钥不落仓库 |
+
+## 项目结构
+
+```text
+lib/
+├── main.dart / global.dart      # 入口、启动流程、底部导航、全局定时器与状态
+├── config/                      # 主题、内置角色数据、常量、音乐 / 剧情配置、secret_vault.dart
+├── pages/                       # 聊天、群聊、朋友圈、活动中心等 60+ 页面
+│   └── games/                   # 10 个休闲小游戏
+└── services/                    # 记忆、世界线、生活引擎、早安 / 周报、经期、通知、保活、账号同步等
+supabase/                        # 数据库 SQL 脚本（建表 / 修复 / 功能模块）
+test/                            # 单元测试
+tool/secrets_tool.dart           # 本机密钥保险箱管理工具
+```
+
+底部导航四个入口：**聊天**（自定义角色）、**Alian**（群聊 + 7 位内置角色）、**活动**（9 个活动模块）、**朋友圈**。
+
+## 快速开始
+
+环境：Flutter 3.x（Dart ^3.11.4），Windows 10/11 或 Android。
+
+```bash
+flutter pub get
+
+# 首次运行：把密钥加密写入本机保险箱（只需做一次，回车保留原值）
+dart tool/secrets_tool.dart set
+
+# 运行
+flutter run -d windows          # 或 flutter run -d <android-device-id>
+```
+
+`set` 会依次询问三项，最终以 JSON 形式经 Windows DPAPI 加密后写入 `%APPDATA%\alian_app\secrets.dat`：
+
+| 配置项 | 用途 | 不填会怎样 |
+|---|---|---|
+| 硅基流动 API Key | AI 对话 / 语音 / 识图 / 生图 | AI 功能不可用，可在 App 设置页临时填写自己的 Key |
+| Supabase URL | 云数据库地址 | 以离线模式启动，聊天记录与同步不可用 |
+| Supabase anon key | 客户端访问密钥 | 同上 |
+
+其他管理命令：
+
+```bash
+dart tool/secrets_tool.dart show     # 查看配置（打码）
+dart tool/secrets_tool.dart status   # 是否已配置
+dart tool/secrets_tool.dart clear    # 清除本机保险箱
+```
+
+未配置密钥时 App 不会崩溃：启动时跳过 Supabase 初始化，以离线模式运行。
+
+## 数据库
+
+`supabase/` 目录下按功能拆分 SQL 脚本（`activity_center_modules.sql`、`character_photos.sql`、`gift_records.sql`、`love_transfers.sql`、`period_tracker.sql`、`realtime_chat.sql`、`fix_multi_account.sql` 等），在 Supabase 控制台的 SQL Editor 中按需执行即可建表。
+
+> 脚本为了课程 / 毕业设计演示方便，未开启行级安全（RLS）；如果要对公网提供服务，请先自行评估密钥与权限策略。
+
+## 测试
+
+```bash
+flutter test
+```
+
+`test/` 下有 4 个测试文件：账号整型 ID 解析、聊天历史工具、偏好设置服务、系统动作服务。
+
+## 安全与已知限制
+
+- 仓库与项目目录内**不含**任何真实密钥：三项密钥由 `tool/secrets_tool.dart` 写入 `%APPDATA%\alian_app\secrets.dat`（Windows DPAPI，仅当前 Windows 账号能解密），App 启动时由 `SecretVault.unlock()` 解密到内存；密钥不会出现在仓库、压缩包或 Git 历史中
+- **加密保险箱目前仅支持 Windows**：Android 等其他平台读不到密钥，会以未配置模式启动；如需在手机上自动读取，需要改成 Android Keystore 等平台方案
+- 账号为自建体系（`users` 表，用户名 + 密码），未接入 Supabase Auth；**登录密码目前以明文存库**，仅适合课程 / 毕设演示，切勿直接用于生产
+- 聊天内容、AI 回复由大模型生成，可能有误；AI 生成内容仅供参考
+- 天气等第三方数据与系统权限（通知、前台保活、相册）需在真机上授权后使用
+
+## License
+
+本项目为个人毕业设计 / 学习作品，未附带开源许可证；代码仅供学习参考，转载请注明出处。
